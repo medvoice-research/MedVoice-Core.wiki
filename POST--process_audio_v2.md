@@ -15,7 +15,67 @@ POST
 
 ## Response Structure
 The response is a JSON object with the following properties:
-- `transcript_url` (string): The URL of the uploaded transcript file.
+- `file_id` (string): The file ID.
+- `llama3_json_output` (dict): a medical JSON format
+
+## Full JSON Response:
+```json
+ {
+    "patient_name": {
+    "type": "string"
+    },
+    "patient_age": {
+    "type": "integer"
+    },
+    "patient_gender": {
+    "type": "string"
+    },
+    "medical_diagnosis": {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+        "name": {
+            "type": "string"
+        }
+        },
+        "required": ["name"]
+    }
+    },
+    "medical_treatment": {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+        "name": {
+            "type": "string"
+        },
+        "prescription": {
+            "type": "string"
+        }
+        },
+        "required": ["name", "prescription"]
+    }
+    },
+    "health_vital": {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+        "status": {
+            "type": "string"
+        },
+        "value": {
+            "type": "string"
+        },
+        "units": {
+            "type": "string"
+        }
+        },
+        "required": ["status"]
+    }
+}
+```
 
 ## Error Handling
 In case of an error during the request processing, the endpoint will return a response with a status code of 500. The response body will contain a `detail` property that includes a string describing the error.
