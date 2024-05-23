@@ -7,7 +7,7 @@ The `/process_transcript` endpoint is designed to process a transcript, convert 
 POST
 
 ## URL Structure
-`/process_transcript?user_id={user_id}&file_name={file_name}&transcript={transcript}`
+`/process_transcript?user_id={user_id}&file_name={file_name}`
 
 ## Request Parameters
 - `user_id` (query parameter, required): A string that represents the unique identifier of the user.
@@ -23,9 +23,13 @@ The response is a JSON object with the following properties:
 In case of an error during the request processing, the endpoint will return a response with a status code of 500. The response body will contain a `detail` property that includes a string describing the error.
 
 ## Example Usage
-### Request
+### Parameters
 ```http
-POST /process_transcript?user_id=test_user&file_name=test_file&transcript=["This","is","a","test","transcript"]
+POST /process_transcript?user_id=test_user&file_name=test_file
+```
+### Request Body
+```python
+["This", "is", "a", "test", "transcript"]
 ```
 ### Response
 ```json
