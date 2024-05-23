@@ -16,21 +16,58 @@ GET
 ## Functionality
 This endpoint retrieves the transcript file with the specified `file_id` and `file_extension` from a cloud storage bucket. It iterates over the blobs in the bucket to find the one that contains the `file_id` in its name and has the correct file extension. If such a blob is found, it returns the public URL of the blob.
 
-## Response Structure
-The response is a JSON object with the following property:
-- `transcript_url` (string): The public URL of the transcript file.
+### Responses:
 
-## Error Handling
-In case of an error during the request processing, the endpoint will return a response with a status code of 500. The response body will contain a `detail` property that includes a string describing the error.
+- `200 OK`: The request was successful. The response body contains the transcript of the file. If the file extension is `.json`, the transcript is a JSON object. If the file extension is `.txt`, the transcript is a string in the format `{"transcript": transcript_text}`.
+- `400 Bad Request`: The request was invalid. This usually happens if the file extension is not `txt` or `json`.
+- `500 Internal Server Error`: There was an error processing the request. The response body contains a message with the details of the error.
 
-## Example Usage
-### Request
-```http
-GET /get_transcript/1234567890/json
+
+---
+
+### Example Request for .json:
+
 ```
-### Response
+GET /get_transcript/123456/json
+```
+
+### Example Response for .json:
+
 ```json
 {
-    "transcript_url": "https://storage.googleapis.com/my-bucket/1234567890_myfilestrings_output.json"
+  "patient_name": {},
+  ...
+}
+```
+
+---
+
+### Example Request for .txt:
+
+```
+GET /get_transcript/123456/txt
+```
+
+### Example Response for .txt:
+
+```json
+{
+  "transcript": "This is the transcript of the file."
+}
+```
+
+---
+
+### Example Request for Not Found:
+
+```
+GET /get_transcript/999999/json
+```
+
+### Example Response for Not Found:
+
+```json
+{
+  "message": "No file found with ID 999999 and extension .json"
 }
 ```
