@@ -28,6 +28,11 @@ POST /process_audio_v2?user_id=test_user&file_name=test_file
 ### Response
 ```json
 {
-    "transcript_url": "https://storage.googleapis.com/my-bucket/1234567890_myfilestrings_output.txt"
+  "patient_name": "",
+  "patient_age": null,
+  "patient_gender": "",
+  "medical_diagnosis": [],
+  "medical_treatment": [],
+  "health_vital": []
 }
 ```
