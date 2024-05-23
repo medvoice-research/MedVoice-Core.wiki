@@ -28,11 +28,15 @@ POST /process_audio_v2?user_id=test_user&file_name=test_file
 ### Response
 ```json
 {
-  "patient_name": "",
-  "patient_age": null,
-  "patient_gender": "",
-  "medical_diagnosis": [],
-  "medical_treatment": [],
-  "health_vital": []
+"file_id": "someFileID",
+"llama3_json_output": 
+  {
+    "patient_name": "",
+    "patient_age": null,
+    "patient_gender": "",
+    "medical_diagnosis": [],
+    "medical_treatment": [],
+    "health_vital": []
+  }
 }
 ```
