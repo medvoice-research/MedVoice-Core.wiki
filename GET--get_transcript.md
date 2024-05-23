@@ -35,8 +35,12 @@ GET /get_transcript/123456/json
 
 ```json
 {
-  "patient_name": {},
-  ...
+  "patient_name": "",
+  "patient_age": null,
+  "patient_gender": "",
+  "medical_diagnosis": [],
+  "medical_treatment": [],
+  "health_vital": []
 }
 ```
 
