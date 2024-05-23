@@ -7,17 +7,16 @@ The `/process_transcript` endpoint is designed to process a transcript, convert 
 POST
 
 ## URL Structure
-`/process_transcript?user_id={user_id}&file_name={file_name}`
+`/process_transcript?file_id={file_id}&user_id={user_id}&file_name={file_name}`
 
-## Request Parameters
-- `user_id` (query parameter, required): A string that represents the unique identifier of the user.
-- `file_name` (query parameter, required): A string that represents the name of the file to be processed.
-- `transcript` (query parameter, required): A list of strings that represents the transcript to be converted to text.
+## Parameters
+- `user_id` (str, optional): The ID of the user. Defaults to None.
+- `file_name` (str, optional): The name of the file. Defaults to None.
+- `file_id` (str): The ID of the file.
+- `transcript` (List[str]): The transcript as a list of strings.
 
-## Response Structure
-The response is a JSON object with the following properties:
-- `file_id` (string): The unique identifier of the output file.
-- `transcript_url` (string): The URL of the uploaded transcript file.
+## Returns
+A dictionary with a single key "transcript" and the transcript text as the value.
 
 ## Error Handling
 In case of an error during the request processing, the endpoint will return a response with a status code of 500. The response body will contain a `detail` property that includes a string describing the error.
@@ -25,16 +24,15 @@ In case of an error during the request processing, the endpoint will return a re
 ## Example Usage
 ### Parameters
 ```http
-POST /process_transcript?user_id=test_user&file_name=test_file
+POST /process_transcript?file_id=1842024
 ```
 ### Request Body
 ```python
-["This", "is", "a", "test", "transcript"]
+["This is Aans"]
 ```
 ### Response
 ```json
 {
-    "file_id": "1234567890",
-    "transcript_url": "https://storage.googleapis.com/my-bucket/1234567890_myfilestrings_output.txt"
+"transcript": "This is Aans"
 }
 ```
