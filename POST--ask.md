@@ -16,15 +16,15 @@ The request to this endpoint is a `POST` request with a JSON body containing the
 
 ### Request Body
 
-- **Field**: `question`
-- **Type**: `String`
-- **Description**: The question you want to ask about COVID-19.
+- *question*: The question you want to ask.
+- *source_type*: The type of source to retrieve the answer from. Can be either "pdf" or "json".
 
 ### Request Body Example
 
 ```json
 {
-  "question": "What is COVID-19?"
+  "question": "What is COVID-19?",
+  "source_type": "json"
 }
 ```
 
@@ -45,6 +45,7 @@ Future<void> askQuestion(String question) async {
     },
     body: jsonEncode(<String, String>{
       'question': question,
+      'source_type': "json",
     }),
   );
 
