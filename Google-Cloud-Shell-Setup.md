@@ -15,7 +15,7 @@ This documentation outlines the steps to set up an auto startup Cloud Shell envi
    From your `$HOME` directory, use the `gsutil` command to copy the `.customize_environment` bash file from the `gs://medvoice-backend` bucket.
 
    ```bash
-   gsutil cp gs://medvoice-backend/.customize_environment $HOME/.customize_environment
+   gsutil cp gs://medvoice-backend/.customize_environment.sh $HOME/.customize_environment.sh
    ```
 
 2. **Set Execution Permissions**
@@ -23,7 +23,7 @@ This documentation outlines the steps to set up an auto startup Cloud Shell envi
    Change the permissions of the `.customize_environment` file to make it executable.
 
    ```bash
-   chmod +x $HOME/.customize_environment
+   chmod +x $HOME/.customize_environment.sh
    ```
 
 3. **Execute the Bash File**
@@ -31,7 +31,7 @@ This documentation outlines the steps to set up an auto startup Cloud Shell envi
    Run the `.customize_environment` script to start the setup process.
 
    ```bash
-   source $HOME/.customize_environment
+   source $HOME/.customize_environment.sh
    ```
 
 ## Content of `.customize_environment`
