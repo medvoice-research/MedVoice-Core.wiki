@@ -1,4 +1,4 @@
-# `/ask` Endpoint Documentation
+# `/ask` and `/test/ollama` Endpoint Documentation
 
 ## Overview
 
