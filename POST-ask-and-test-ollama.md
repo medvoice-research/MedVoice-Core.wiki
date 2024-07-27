@@ -6,7 +6,7 @@ The `/ask` endpoint is designed to provide answers to questions related to COVID
 
 ## Endpoint Details
 
-- **URL**: `/ask`
+- **URL**: `/ask` (or `/test/ollama`)
 - **Method**: `POST`
 - **Base URL**: `http://localhost:8000` (for development) - This will vary based on the deployment environment of the backend service.
 
