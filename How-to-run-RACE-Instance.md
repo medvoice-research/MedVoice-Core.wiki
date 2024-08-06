@@ -17,7 +17,9 @@ After you have SSH'ed to the RACE Instance, on the terminal, run the following c
     git checkout MVC-131-race
     ```
 
-3. **Run the server**
+4. **Run the server**
     ```sh
     poe compose2
     ```
+
+### Note: You do not need to keep the server running in your local terminal. Once the server is running, you can just close the terminal. However, you ***must not*** Ctrl + C the running containers
