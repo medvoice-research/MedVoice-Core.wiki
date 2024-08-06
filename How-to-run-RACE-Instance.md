@@ -9,7 +9,12 @@ After you have SSH'ed to the RACE Instance, on the terminal, run the following c
 
 2. **Activate the virtual environment**
     ```sh
-    make setup
+    source venv/bin/activate
+    ```
+
+3. **Checkout to the `MVC-131-race` branch**
+    ```sh
+    git checkout MVC-131-race
     ```
 
 3. **Run the server**
