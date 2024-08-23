@@ -1,118 +1,99 @@
-# Documentation for POST /process_audio_v2 Endpoint
+### API Documentation: `process_audio_v2` Endpoint
 
-## Endpoint Overview
-The `/process_audio_v2` endpoint is designed to process an audio file and handle related operations. This includes downloading an audio file specified by the `user_id` and `file_name`, running the LLM pipeline on the audio file URL, saving the output, and uploading the output file to a cloud storage bucket. If `file_id` is provided, the endpoint will retrieve the audio file associated with the given file ID and extract the audio file path from the file URL.
+#### **Endpoint Overview**
 
-## HTTP Method
-POST
+- **Endpoint**: `POST /process_audio_v2/{user_id}`
+- **Tag**: `process-audio`
+- **Description**: This endpoint is used to initiate the processing of an audio file. The processing is handled in the background via a Celery task. The client can pass various parameters related to the audio file, such as `file_id`, `file_extension`, and `file_name`. The response includes a message confirming that the task has been dispatched and provides a `task_id` for tracking the background process.
 
-## URL Structure
-`/process_audio_v2?file_extension={file_extension}&user_id={user_id}&file_name={file_name}`
+#### **URL**
 
-## Parameters
-- `file_id` (str, optional): The ID of the file to be processed.
-- `file_extension` (str, optional): The extension of the audio file. Defaults to `.m4a`.
-- `user_id` (str, optional): The ID of the user.
-- `file_name` (str, optional): The name of the file.
-
-## Returns
-A dictionary with the following keys:
-- `file_id`: The ID of the processed file.
-- `llama3_json_output`: The output from the LLM pipeline.
-
-## Scenarios
-
-1. **Both `user_id` and `file_name` are provided**: The endpoint will handle the audio file associated with the given user ID and file name. It will download and upload the audio file, and then extract the new file name and file ID.
-
-2. **Only `file_id` is provided**: The endpoint will retrieve the audio file associated with the given file ID. It will also extract the audio file path from the file URL.
-
-3. **Normal operation**: The endpoint will run the LLM pipeline on the audio file URL, save the output, and upload the output file to a cloud storage bucket. It will then attempt to remove the audio file and the transcript file from the local system.
-
-4. **Exception occurs**: If an exception occurs during the execution of the endpoint, it will raise an HTTPException with status code 500 and the detail of the exception.
-
-## Example Usage
-
-1. **Both `user_id` and `file_name` are provided**:
-
-```http
-POST /process_audio_v2?file_extension=m4a&user_id=1&file_name=what-is-this.mp3
 ```
-Response:
+POST /process_audio_v2/{user_id}
+```
+
+#### **Path Parameters**
+
+- `user_id` (required): The unique identifier for the user who owns the audio file.
+
+#### **Query Parameters**
+
+- `file_id` (optional): A unique identifier for the audio file.
+- `file_extension` (optional): The extension of the audio file (e.g., `m4a`, `mp3`). The default is `m4a`.
+- `file_name` (optional): The name of the audio file.
+
+#### **Example Request**
+
+**Example of URL with `user_id` and `file_id` Query Parameters:**
+
+```plaintext
+POST https://medvoice-fastapi.ngrok.dev/process_audio_v2/12345?file_id=67890
+```
+
+- **`user_id`**: `12345`
+- **`file_id`**: `67890`
+
+**Example Request in Dart:**
+
+```dart
+import 'package:http/http.dart' as http;
+
+Future<void> processAudio(String userId, String? fileId, String? fileExtension, String? fileName) async {
+  final String baseUrl = "https://medvoice-fastapi.ngrok.dev";
+  final Uri url = Uri.parse('$baseUrl/process_audio_v2/$userId')
+      .replace(queryParameters: {
+        if (fileId != null) 'file_id': fileId,
+      });
+
+  final response = await http.post(url);
+
+  if (response.statusCode == 200) {
+    final responseBody = response.body;
+    print('Response: $responseBody');
+    // Parse the response and handle the data (e.g., task_id) as needed
+  } else {
+    print('Failed to start audio processing: ${response.statusCode}');
+  }
+}
+```
+
+#### **Response**
+
+- **Status Code**: `200 OK`
+- **Content-Type**: `application/json`
+
+##### **Response Body**
+
 ```json
 {
-"file_id": "file123",
-"llama3_json_output": {...}
+  "message": "Audio processing started in the background",
+  "task_id": "string"  // A unique identifier for the background task
 }
 ```
 
-2. **Only `file_id` is provided**:
+#### **Error Handling**
 
-```http
-POST /process_audio_v2?file_extension=m4a&file_id=file123
-```
-Response:
+- **Status Code**: `500 Internal Server Error`
+  - This status is returned if there is an error while dispatching the task. The error details will be included in the response body.
+
+#### **Response Example**
+
+A successful response might look like this:
+
 ```json
 {
-"file_id": "file123",
-"llama3_json_output": {...}
+  "message": "Audio processing started in the background",
+  "task_id": "d91a4f0e-09f1-4c6f-bbde-8fcb7b0a8b7b"
 }
 ```
 
-## Full JSON Response:
-```json
- {
-    "patient_name": {
-    "type": "string"
-    },
-    "patient_age": {
-    "type": "integer"
-    },
-    "patient_gender": {
-    "type": "string"
-    },
-    "medical_diagnosis": {
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-        "name": {
-            "type": "string"
-        }
-        },
-        "required": ["name"]
-    }
-    },
-    "medical_treatment": {
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-        "name": {
-            "type": "string"
-        },
-        "prescription": {
-            "type": "string"
-        }
-        },
-        "required": ["name", "prescription"]
-    }
-    },
-    "health_vital": {
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-        "status": {
-            "type": "string"
-        },
-        "value": {
-            "type": "string"
-        },
-        "units": {
-            "type": "string"
-        }
-        },
-        "required": ["status"]
-    }
-}
-```
+#### **Notes for Mobile Team**
+
+- Ensure that the `user_id` is correctly passed in the URL path.
+- Optional parameters like `file_id`, `file_extension`, and `file_name` should be added as query parameters only if they are available.
+- The `task_id` returned in the response can be used to track the status of the audio processing task, depending on your application's needs.
+- This API uses background processing, so the audio processing will happen asynchronously. The client does not need to wait for the processing to complete before receiving a response.
+
+#### **References**
+
+- For more details on how to handle HTTP requests in Flutter/Dart, you can refer to the official [Flutter documentation](https://flutter.dev/docs/cookbook/networking/fetch-data).
